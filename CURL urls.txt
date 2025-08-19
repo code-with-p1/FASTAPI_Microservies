@@ -1,0 +1,66 @@
+1. Auth Service CURL urls
+
+# Create a user
+curl -X POST "http://localhost:8000/users/" -H "Content-Type: application/json" -d '{"username": "testuser", "password": "testpass"}'
+
+# Get JWT token
+curl -X POST "http://localhost:8000/token" -H "Content-Type: application/x-www-form-urlencoded" -d "username=testuser&password=testpass"
+
+# Assuming the token from the previous request is stored in $TOKEN
+# List all users
+curl -X GET "http://localhost:8000/users/" -H "Authorization: Bearer $TOKEN"
+
+# Get a specific user
+curl -X GET "http://localhost:8000/users/testuser" -H "Authorization: Bearer $TOKEN"
+
+# Update a user
+curl -X PUT "http://localhost:8000/users/testuser" -H "Content-Type: application/json" -H "Authorization: Bearer $TOKEN" -d '{"username": "testuser", "password": "newpass"}'
+
+# Delete a user
+curl -X DELETE "http://localhost:8000/users/testuser" -H "Authorization: Bearer $TOKEN"
+
+
+2. Task Service CURL urls
+Note: $TOKEN you will get from auth service token api
+
+# Create a task
+curl -X 'POST' \
+  'http://127.0.0.1:8001/tasks/' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer $TOKEN' \
+  -d '{
+  "title": "test",
+  "description": "test",
+  "username": "testuser"
+}'
+
+# Get all tasks
+curl -X 'GET' \
+  'http://127.0.0.1:8001/tasks/' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer $TOKEN'
+
+# Get a specific task
+curl -X 'GET' \
+  'http://127.0.0.1:8001/tasks/1' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer $TOKEN'
+
+# Update a task
+curl -X 'PUT' \
+  'http://127.0.0.1:8001/tasks/1' \
+  -H 'accept: application/json' \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Bearer $TOKEN' \
+  -d '{
+  "title": "updated test",
+  "description": "updated test",
+  "username": "testuser"
+}'
+
+# Delete a task
+curl -X 'DELETE' \
+  'http://127.0.0.1:8001/tasks/1' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer $TOKEN'

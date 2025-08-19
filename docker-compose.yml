@@ -1,0 +1,33 @@
+version: '3.8'
+services:
+  auth-service:
+    build: ./auth_service
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./auth_service/app:/app/app
+      - ./auth_service/data:/app/data
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - microservices-network
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  task-service:
+    build: ./task_service
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./task_service/app:/app/app
+      - ./task_service/data:/app/data
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
+    depends_on:
+      - auth-service
+    networks:
+      - microservices-network
+    environment:
+      - PYTHONUNBUFFERED=1
+
+networks:
+  microservices-network:
+    driver: bridge
